@@ -1,0 +1,33 @@
+# Site de Décroissance Outaouais (ébauche)
+
+Voir le site : https://etienne-lefebvre.github.io/decroissance-outaouais/
+
+Cette ébauche sert à s'entendre sur le contenu et l'apparence. Le site final sera dans WordPress. Le lien « Voir les questions à régler », en haut de chaque page, affiche ce qu'il reste à décider, à l'endroit concerné. Les moteurs de recherche sont priés de ne pas indexer le site.
+
+## Changer les activités
+
+Tout est dans le fichier `evenements.js`. Copiez un bloc existant, changez les valeurs et enregistrez. L'accueil et le calendrier se mettent à jour, et les activités passées changent de section toutes seules.
+
+Pour voir le site comme il sera à une autre date, ajoutez `?aujourdhui=2027-03-10` à la fin de l'adresse.
+
+## Passer à WordPress
+
+| Dans l'ébauche | Dans WordPress |
+|---|---|
+| `index.html`, `calendrier.html`, `s-impliquer.html` | Trois pages, une section de l'ébauche par bloc « Groupe » |
+| En-tête et pied de page | Parties du modèle, modifiées une seule fois pour tout le site |
+| `evenements.js` | Un agenda Google partagé et intégré, ou une extension de calendrier |
+| Couleurs et polices de `DESIGN.md` | Réglages « Styles » du thème |
+| La spirale de l'accueil (`site.js`) | Un petit bloc de code, ou une image si on veut rester simple |
+| Bandeau et notes d'ébauche | À supprimer |
+
+À prévoir avant le transfert :
+
+1. Choisir un hébergement WordPress. Le nom de domaine decroissance-outaouais.org est déjà réservé, mais il faut aussi un hébergement pour le site.
+2. Répondre aux questions affichées dans l'ébauche.
+3. Obtenir le fichier original du logo et des photos des activités.
+4. Retirer la consigne `noindex` pour que le site soit trouvable.
+
+## Provenance
+
+Le texte sur la décroissance et les niveaux de participation viennent des pages publiques Yapla et Praxis du groupe. Le paragraphe « Pourquoi un escargot ? » est une proposition à valider. Les polices Sansita et Alegreya Sans sont sous licence libre SIL Open Font License.
