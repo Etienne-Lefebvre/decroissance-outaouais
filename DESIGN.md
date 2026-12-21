@@ -59,6 +59,7 @@ Titre à gauche, texte à droite. Une seule colonne sous 900 px. L'espace vertic
 - **Coquille** : 14 cases au plus. Chaque case mène à l'activité dans le calendrier. Le survol et le clavier affichent le détail à gauche.
 - **Activité** : pastille de date, titre, moment, lieu, personnes invitées, liens.
 - **Niveaux** : trois galets de plus en plus grands.
+- **Constellation** : un galet par comité dans un cercle pointillé, sur fougère nuit. La coordination est blanche et plus grande. Les chiffres 1, 2 et 3 renvoient aux niveaux.
 
 ## Do's and Don'ts
 - Garder le logo tel quel, sur fond glace.

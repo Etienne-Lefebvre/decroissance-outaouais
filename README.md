@@ -14,20 +14,21 @@ Pour voir le site comme il sera à une autre date, ajoutez `?aujourdhui=2027-03-
 
 | Dans l'ébauche | Dans WordPress |
 |---|---|
-| `index.html`, `calendrier.html`, `s-impliquer.html` | Trois pages, une section de l'ébauche par bloc « Groupe » |
+| `index.html`, `a-propos.html`, `calendrier.html`, `s-impliquer.html` | Quatre pages, une section de l'ébauche par bloc « Groupe » |
 | En-tête et pied de page | Parties du modèle, modifiées une seule fois pour tout le site |
 | `evenements.js` | Un agenda Google partagé et intégré, ou une extension de calendrier |
 | Couleurs et polices de `DESIGN.md` | Réglages « Styles » du thème |
 | La spirale de l'accueil (`site.js`) | Un petit bloc de code, ou une image si on veut rester simple |
+| La constellation des comités (`s-impliquer.html`) | Un bloc « HTML personnalisé », ou une image avec un texte de remplacement |
 | Bandeau et notes d'ébauche | À supprimer |
 
 À prévoir avant le transfert :
 
 1. Choisir un hébergement WordPress. Le nom de domaine decroissance-outaouais.org est déjà réservé, mais il faut aussi un hébergement pour le site.
 2. Répondre aux questions affichées dans l'ébauche.
-3. Obtenir le fichier original du logo et des photos des activités.
+3. Obtenir des photos des activités, si on veut en montrer.
 4. Retirer la consigne `noindex` pour que le site soit trouvable.
 
 ## Provenance
 
-Le texte sur la décroissance et les niveaux de participation viennent des pages publiques Yapla et Praxis du groupe. Le paragraphe « Pourquoi un escargot ? » est une proposition à valider. Les polices Sansita et Alegreya Sans sont sous licence libre SIL Open Font License.
+La définition, la mission, les objectifs, les activités, la constellation et l'explication du logo viennent du document global d'octobre 2026, un peu raccourcis. Le slogan, le paragraphe sur les « utopies réelles » et une partie des niveaux de participation viennent des pages publiques Yapla et Praxis du groupe. Le logo est une création de Maya Sylvestre, © 2025-2026. Les polices Sansita et Alegreya Sans sont sous licence libre SIL Open Font License.
