@@ -1,6 +1,7 @@
 /* Affichage du calendrier. Rien à modifier ici pour changer les activités : voir evenements.js. */
 (() => {
-  const COURT = { cercle: "Lecture", upop: "UPop", partenaire: "Partenaire" };
+  const COURT = { cercle: "Lecture", upop: "UPop", partenaire: "Activité" };
+  const UPOP = "https://etienne-lefebvre.github.io/upop-outaouais/";
   // ?aujourdhui=2027-03-08 permet de voir le site comme il sera à une autre date
   const force = new URLSearchParams(location.search).get("aujourdhui");
   const auj = /^\d{4}-\d{2}-\d{2}$/.test(force || "") ? force
@@ -12,11 +13,12 @@
   const d = e => new Date((jourConnu(e) ? e.date : e.date + "-01") + "T12:00:00");
   const f = (e, o) => d(e).toLocaleDateString("fr-CA", o);
   const heure = h => { const [a, b] = h.split(":"); return `${+a}\u00a0h${b === "00" ? "" : "\u00a0" + b}`; };
-  const passe = e => jourConnu(e) ? e.date < auj : e.date < auj.slice(0, 7);
+  const passe = e => jourConnu(e) ? (e.jusquau || e.date) < auj : e.date < auj.slice(0, 7);
   const id = e => `a-${e.date}-${e.type}`;
-  const moisCourt = e => f(e, { month: "short" }).replace(".", "");
-  const jour = e => jourConnu(e) ? String(d(e).getDate()) : "?";
-  const dateLongue = e => jourConnu(e)
+  const mois = e => f(e, { month: "long" });
+  const jour = e => jourConnu(e) ? d(e).getDate() + (e.jusquau ? "–" + +e.jusquau.slice(8) : "") : "?";
+  const plage = e => { const z = { date: e.jusquau }; return `du ${d(e).getDate()}${mois(e) === mois(z) ? "" : " " + mois(e)} au ${d(z).getDate()} ${mois(z)}`; };
+  const dateLongue = e => e.jusquau ? plage(e) : jourConnu(e)
     ? `${f(e, { weekday: "long" })} ${jour(e) === "1" ? "1er" : jour(e)} ${f(e, { month: "long" })}`
     : `${f(e, { month: "long" })}, date à confirmer`;
   const cle = e => jourConnu(e) ? e.date : e.date + "-00";
@@ -45,19 +47,22 @@
   /* ---------- une activité dans une liste ---------- */
   function rangee(e) {
     const liens = [];
-    if (!passe(e) && jourConnu(e)) liens.push(e.agenda
+    if (!passe(e) && jourConnu(e) && (e.agenda || e.debut)) liens.push(e.agenda
       ? `<a href="${esc(e.agenda)}">Ajouter à mon agenda</a>`
       : `<a href="${ics(e)}" download="${id(e)}.ics">Ajouter à mon agenda</a>`);
     if (e.billets && !passe(e)) liens.push(`<a href="${esc(e.billets)}">Billetterie</a>`);
+    // un cours terminé se trouve dans les archives de l'UPop, sinon sur sa page d'accueil
+    if (e.cours) liens.push(`<a href="${UPOP}${tous.some(x => x.cours === e.cours && !passe(x)) ? "" : "archives.html#" + e.cours}">Voir le cours</a>`);
     if (e.facebook) liens.push(`<a href="${esc(e.facebook)}">Voir sur Facebook</a>`);
+    liens.push(`<a class="retour" href="index.html#coquille">Retour à l’escargot</a>`);
     return `<li class="activite ${e.type}" id="${id(e)}">
-      <div class="case" aria-hidden="true"><b>${jour(e)}</b><span>${esc(moisCourt(e))}</span></div>
+      <div class="case" aria-hidden="true"><b${e.jusquau ? ' class="plage"' : ""}>${jour(e)}</b><span>${esc(mois(e))}</span></div>
       <div class="corps">
-        <h3>${esc(e.titre)}</h3>
-        <p class="quand"><time datetime="${e.date}">${esc(dateLongue(e))}</time>, <span class="nb">de ${heure(e.debut)} à ${heure(e.fin)}</span></p>
-        <p>${esc(e.lieu)}</p>
+        <h3>${esc(e.titre).replace(/bien-être/g, '<span class="nb">$&</span>')}</h3>
+        <p class="quand"><time datetime="${e.date}">${esc(dateLongue(e))}</time>${e.debut ? `, <span class="nb">de ${heure(e.debut)} à ${heure(e.fin)}</span>` : ""}</p>
+        ${e.lieu ? `<p>${esc(e.lieu)}</p>` : ""}
         ${e.note ? `<p>${esc(e.note)}</p>` : ""}${e.avec ? `<p>Avec ${esc(e.avec)}</p>` : ""}
-        ${liens.length ? `<p class="liens">${liens.join("")}</p>` : ""}
+        <p class="liens">${liens.join("")}</p>
       </div></li>`;
   }
 
@@ -70,8 +75,9 @@
 
   /* ---------- la coquille : la saison en spirale ---------- */
   const boite = document.querySelector("[data-coquille]");
-  if (boite && tous.length) {
-    const MAX = 14, PAS = Math.PI / 4, G = 1.62, R0 = 100, k = Math.log(G) / (2 * Math.PI);
+  const petit = matchMedia("(max-width: 620px)"); // sur téléphone : moins de cases, mais plus lisibles
+  const dessiner = () => {
+    const MAX = petit.matches ? 11 : 14, PAS = Math.PI / 4, G = 1.62, R0 = 100, k = Math.log(G) / (2 * Math.PI);
     const vus = [...passes.slice(0, Math.max(MAX - avenir.length, 0)).reverse(), ...avenir].slice(0, MAX);
     const n = vus.length;
     const T0 = Math.PI * 0.86 - (n + 1) * PAS; // la dernière case s'ouvre à gauche, vers le texte
@@ -98,23 +104,24 @@
       const ligne = (cls, dy, taille, txt) => `<text class="${cls}" x="${cx.toFixed(1)}" y="${(cy + dy * s).toFixed(1)}" font-size="${(taille * s).toFixed(1)}">${txt}</text>`;
       return `<a href="calendrier.html#${id(e)}" class="cellule ${e.type}${p ? " passee" : ""}${e === prochain ? " prochaine" : ""}" data-i="${i}" style="--i:${i}" aria-label="${esc(`${dateLongue(e)} : ${e.titre}${p ? " (passée)" : ""}`)}">
         <path d="${trace(a, a + PAS)}"/>${p
-          ? ligne("n", 5, 25, jour(e)) + ligne("m", 17, 11, esc(moisCourt(e)))
-          : ligne("n", -1, 27, jour(e)) + ligne("m", 12, 11, esc(moisCourt(e))) + ligne("t", 23, 9, COURT[e.type])}</a>`;
+          ? ligne("n", 4, e.jusquau ? 16 : 25, jour(e)) + ligne("m", 16, petit.matches ? 12.5 : 11.5, esc(mois(e)))
+          : ligne("n", -1, e.jusquau ? 16 : 27, jour(e)) + ligne("m", 12, petit.matches ? 13 : 11.5, esc(mois(e))) + ligne("t", 23, petit.matches ? 11 : 9, COURT[e.type])}</a>`;
     }).join("");
-    const suite = trace(T0 + n * PAS, T0 + (n + 0.62) * PAS), ms = T0 + (n + 0.31) * PAS, [sx, sy] = pt(ms, (1 + G) / 2);
+    // sur téléphone, pas de case « à suivre » : la coquille prend toute la largeur
+    const suite = petit.matches ? "" : trace(T0 + n * PAS, T0 + (n + 0.62) * PAS), ms = T0 + (n + 0.31) * PAS, [sx, sy] = pt(ms, (1 + G) / 2);
     const xs = bornes.map(q => q[0]), ys = bornes.map(q => q[1]), b = 8;
     const x0 = Math.min(...xs) - b, y0 = Math.min(...ys) - b, w = Math.max(...xs) + b - x0, h = Math.max(...ys) + b - y0;
     boite.innerHTML = `<svg viewBox="${[x0, y0, w, h].map(v => v.toFixed(1)).join(" ")}" role="group" aria-label="Les activités de la saison, de la plus ancienne au centre à la plus lointaine au bord">
-      <path class="suite" d="${suite}"/><text class="m apres" x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" font-size="${(10 * r(ms) / 100).toFixed(1)}">à suivre</text><path class="coeur" d="${chemin(centre)}"/>
+      ${suite && `<path class="suite" d="${suite}"/><text class="m apres" x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" font-size="${(10 * r(ms) / 100).toFixed(1)}">à suivre</text>`}<path class="coeur" d="${chemin(centre)}"/>
       ${cases}
       <image href="img/logo-decroissance-outaouais.webp" x="-93" y="-98" width="204" height="204"/></svg>`;
 
     const carton = document.querySelector("[data-carton]");
     const montrer = e => {
       if (!carton || !e) return;
-      const quand = dateLongue(e) + (jourConnu(e) ? `, ${heure(e.debut)}` : "");
+      const quand = dateLongue(e) + (jourConnu(e) && e.debut ? `, ${heure(e.debut)}` : "");
       carton.innerHTML = `<p class="gros">${e === prochain ? esc("Prochain rendez-vous : ") + esc(quand) : esc(quand[0].toUpperCase() + quand.slice(1))}</p>
-        <p>${esc(e.titre)}</p><p>${esc(e.lieu)}</p>`;
+        <p>${esc(e.titre)}</p><p>${esc(e.lieu || "Détails à confirmer")}</p>`;
     };
     montrer(repos);
     boite.querySelectorAll("a").forEach(a => {
@@ -122,7 +129,8 @@
       ["mouseenter", "focus"].forEach(v => a.addEventListener(v, () => montrer(e)));
       ["mouseleave", "blur"].forEach(v => a.addEventListener(v, () => montrer(repos)));
     });
-  }
+  };
+  if (boite && tous.length) { dessiner(); petit.addEventListener("change", dessiner); }
 
   /* ---------- notes d'ébauche (à retirer au moment du passage à WordPress) ---------- */
   const notes = document.querySelectorAll(".note-ebauche"), btn = document.querySelector("[data-ebauche]");
@@ -144,5 +152,11 @@
   }
 
   // les listes sont créées après le chargement : rejoindre l'ancre demandée
-  if (location.hash.startsWith("#a-")) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
+  const viser = () => {
+    document.querySelector(".cible")?.classList.remove("cible");
+    const el = location.hash.startsWith("#a-") && document.getElementById(location.hash.slice(1));
+    if (el) { el.classList.add("cible"); el.scrollIntoView({ block: "center" }); }
+  };
+  viser();
+  addEventListener("hashchange", viser);
 })();

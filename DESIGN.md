@@ -42,7 +42,7 @@ Tout vient du logo : l'escargot, sa feuille de fougère et la Terre qu'il porte.
 
 ## Colors
 - Chaque section est un aplat d'une seule couleur, sur toute la largeur.
-- Une couleur par type d'activité, partout : escargot pour le cercle de lecture, océan pâle pour l'UPop, feuille pour les partenaires. Le blanc marque la prochaine activité.
+- Une couleur par type d'activité, partout : escargot pour le cercle de lecture, océan pâle pour l'UPop, feuille pour les partenaires. Le blanc marque la prochaine activité, et le fougère nuit les activités passées. Une légende l'explique sous la spirale.
 - Texte blanc sur fougère, fougère nuit et océan. Texte encre sur tout le reste.
 
 ## Typography
@@ -56,7 +56,7 @@ Titre à gauche, texte à droite. Une seule colonne sous 900 px. L'espace vertic
 - Contours encre de 2,5 à 4 px, légèrement irréguliers. Les pastilles de date sont des galets, jamais des cercles parfaits.
 
 ## Components
-- **Coquille** : 14 cases au plus. Chaque case mène à l'activité dans le calendrier. Le survol et le clavier affichent le détail à gauche.
+- **Coquille** : 14 cases au plus, 11 sur téléphone, avec le mois écrit au long. Chaque case mène à l'activité dans le calendrier. Le survol et le clavier affichent le détail à gauche.
 - **Activité** : pastille de date, titre, moment, lieu, personnes invitées, liens.
 - **Niveaux** : trois galets de plus en plus grands.
 - **Constellation** : un galet par comité dans un cercle pointillé, sur fougère nuit. La coordination est blanche et plus grande. Les chiffres 1, 2 et 3 renvoient aux niveaux.

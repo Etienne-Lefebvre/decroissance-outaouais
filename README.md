@@ -8,6 +8,8 @@ Cette ébauche sert à s'entendre sur le contenu et l'apparence. Le site final s
 
 Tout est dans le fichier `evenements.js`. Copiez un bloc existant, changez les valeurs et enregistrez. L'accueil et le calendrier se mettent à jour, et les activités passées changent de section toutes seules.
 
+Si l'heure ou le lieu manque, laissez simplement le champ de côté. Pour une activité de plusieurs jours, ajoutez `jusquau`. Les séances de l'UPop sont aussi dans le fichier `cours.js` du site de l'UPop : il faut les changer aux deux endroits.
+
 Pour voir le site comme il sera à une autre date, ajoutez `?aujourdhui=2027-03-10` à la fin de l'adresse.
 
 ## Passer à WordPress
